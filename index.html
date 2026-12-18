@@ -1,0 +1,1293 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07170f">
+  <meta name="description" content="45 дней маленьких зимних чудес — с 18 декабря по 31 января.">
+  <title>ChangGram Wonders — зимний календарь</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #07170f;
+      --panel: #f9fcff;
+      --panel-soft: #deefff;
+      --ink: #20314a;
+      --muted: #627f9d;
+      --faint: #7d96b1;
+      --pink: #5798d8;
+      --rose: #83c4f4;
+      --gold: #e9b94e;
+      --line: rgba(75, 121, 170, .16);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--bg); }
+    body {
+      margin: 0;
+      min-width: 320px;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 50% -12%, rgba(116, 66, 130, .28), transparent 45%),
+        radial-gradient(ellipse at 100% 42%, rgba(76, 50, 105, .11), transparent 32%),
+        var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: calc(34px + var(--safe-bottom));
+    }
+    button { font: inherit; }
+    .app-shell { width: min(100% - 36px, 540px); margin: 0 auto; }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(15px + env(safe-area-inset-top, 0px)) 0 17px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-mark {
+      width: 38px; height: 38px; display: grid; place-items: center;
+      border: 1px solid rgba(243, 212, 156, .32); border-radius: 13px;
+      background: linear-gradient(145deg, rgba(243, 212, 156, .19), rgba(237, 120, 153, .1));
+      color: var(--gold); font-size: 19px; box-shadow: 0 5px 20px rgba(237, 120, 153, .1);
+    }
+    .brand-name { display: flex; align-items: baseline; gap: 5px; white-space: nowrap; font-size: 10px; font-weight: 800; letter-spacing: .035em; }
+    .brand-name .brand-highlight { color: var(--gold); font-size: 14px; letter-spacing: .01em; }
+    .brand-caption { color: var(--muted); font-size: 10px; margin-top: 3px; }
+    .season-chip {
+      border: 1px solid rgba(255,255,255,.1); border-radius: 99px; padding: 8px 11px;
+      color: #e9d8e9; background: rgba(255,255,255,.045); font-size: 10px;
+      font-weight: 700; letter-spacing: .08em; white-space: nowrap;
+    }
+
+    .hero {
+      position: relative; overflow: hidden; isolation: isolate;
+      min-height: 305px; padding: 25px 23px 22px;
+      border: 1px solid rgba(255,255,255,.13); border-radius: 27px;
+      background:
+        radial-gradient(circle at 90% 25%, rgba(255, 205, 174, .18), transparent 25%),
+        radial-gradient(circle at 78% 80%, rgba(241, 129, 164, .2), transparent 34%),
+        linear-gradient(135deg, #31233f 0%, #261b38 49%, #442741 100%);
+      box-shadow: 0 18px 55px rgba(0,0,0,.23), inset 0 1px rgba(255,255,255,.07);
+    }
+    .hero::before, .hero::after { content: ""; position: absolute; z-index: -1; pointer-events: none; }
+    .hero::before {
+      width: 190px; height: 190px; border: 1px solid rgba(255,255,255,.1); border-radius: 50%;
+      top: 21px; right: -42px; box-shadow: 0 0 0 18px rgba(255,255,255,.025), 0 0 0 38px rgba(255,255,255,.02);
+    }
+    .hero::after {
+      width: 185px; height: 185px; right: -18px; top: 45px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(246, 190, 193, .2), rgba(237, 120, 153, .08) 43%, transparent 70%);
+      filter: blur(7px);
+    }
+    .hero-topline { display: flex; align-items: center; gap: 8px; color: #f0c6d1; font-size: 10px; font-weight: 800; letter-spacing: .15em; }
+    .hero-topline .spark { color: var(--gold); font-size: 15px; }
+    .ornament {
+      position: absolute; width: 102px; height: 142px; top: 18px; right: 34px;
+      animation: float 5s ease-in-out infinite; transform-origin: 50% 0;
+    }
+    .ornament::before { content: ""; position: absolute; width: 1px; height: 34px; left: 50%; top: -19px; background: linear-gradient(transparent, rgba(243,212,156,.7)); }
+    .ornament-ball {
+      position: absolute; width: 82px; height: 82px; left: 10px; top: 34px; border-radius: 50%;
+      background: radial-gradient(circle at 31% 25%, #ffe4d2 0, #ed9bb3 19%, #a74d78 58%, #63334f 100%);
+      border: 1px solid rgba(255,255,255,.45); box-shadow: inset -9px -11px 17px rgba(30,9,30,.29), 0 11px 26px rgba(7,5,14,.3), 0 0 31px rgba(246,165,184,.18);
+    }
+    .ornament-ball::before { content: "✦"; position: absolute; top: 23px; left: 28px; color: rgba(255,242,210,.9); font-size: 26px; text-shadow: 0 0 15px #fff2d2; }
+    .ornament-cap { position: absolute; z-index: 1; width: 22px; height: 13px; top: 26px; left: 40px; border-radius: 5px 5px 2px 2px; background: linear-gradient(90deg,#a17a50,#f3d49c,#9e7448); }
+    .ornament-loop { position: absolute; width: 13px; height: 12px; left: 44px; top: 18px; border: 2px solid #d7b780; border-bottom: 0; border-radius: 9px 9px 0 0; }
+    .hero h1 {
+      max-width: 310px; margin: 26px 0 10px; font-family: Georgia, "Times New Roman", serif;
+      font-weight: 500; font-size: clamp(33px, 9vw, 43px); line-height: 1.04; letter-spacing: -.045em;
+    }
+    .hero h1 span { color: #f4bdc5; font-style: italic; }
+    .hero-description { max-width: 255px; margin: 0; color: #d2c6d5; font-size: 13px; line-height: 1.55; }
+    .hero-dates { display: inline-flex; gap: 8px; align-items: center; margin-top: 17px; color: #f4dcb5; font-size: 11px; font-weight: 700; }
+    .hero-dates .date-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--pink); }
+    .hero-footer { position: relative; display: flex; align-items: center; gap: 12px; margin-top: 23px; }
+    .primary-button {
+      min-height: 45px; padding: 0 16px; border: 0; border-radius: 14px; color: #3b2336;
+      background: linear-gradient(135deg, #ffe2ba, #f3c5bb 55%, #edafc3);
+      box-shadow: 0 7px 21px rgba(238, 162, 177, .19), inset 0 1px rgba(255,255,255,.8);
+      font-size: 12px; font-weight: 800; cursor: pointer; transition: transform .18s, filter .18s;
+    }
+    .primary-button:active { transform: scale(.97); filter: brightness(.96); }
+    .hero-note { max-width: 111px; color: #bcb0c4; font-size: 10px; line-height: 1.45; }
+
+    .progress-card {
+      margin-top: 13px; padding: 16px 17px 15px; border: 1px solid var(--line); border-radius: 19px;
+      background: linear-gradient(115deg, rgba(255,255,255,.055), rgba(255,255,255,.025));
+      box-shadow: inset 0 1px rgba(255,255,255,.025);
+    }
+    .progress-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .progress-label { color: #e7dfea; font-size: 12px; font-weight: 700; }
+    .progress-count { color: var(--gold); font-size: 11px; font-weight: 800; white-space: nowrap; }
+    .progress-track { height: 5px; overflow: hidden; margin-top: 12px; border-radius: 8px; background: rgba(255,255,255,.09); }
+    .progress-fill { width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #e77fa1, #f3d49c); box-shadow: 0 0 12px rgba(243,212,156,.32); transition: width .55s cubic-bezier(.2,.7,.2,1); }
+    .progress-sub { margin-top: 8px; color: var(--faint); font-size: 10px; }
+
+    .calendar-section { padding-top: 34px; scroll-margin-top: 14px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 14px; margin-bottom: 17px; }
+    .eyebrow { margin-bottom: 6px; color: var(--pink); font-size: 9px; font-weight: 800; letter-spacing: .19em; }
+    .section-heading h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-weight: 500; font-size: 26px; letter-spacing: -.025em; }
+    .section-note { color: var(--muted); font-size: 10px; text-align: right; line-height: 1.45; }
+    .month-card {
+      margin-top: 11px; padding: 16px 13px 17px; border: 1px solid var(--line); border-radius: 19px;
+      background: rgba(26, 22, 39, .79); box-shadow: 0 9px 24px rgba(0,0,0,.09);
+    }
+    .month-header { display: flex; justify-content: space-between; align-items: baseline; margin: 0 2px 13px; }
+    .month-header h3 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 19px; font-weight: 500; }
+    .month-meta { color: var(--faint); font-size: 10px; }
+    .weekdays, .days-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+    .weekdays { margin-bottom: 7px; }
+    .weekday { color: #777084; text-align: center; font-size: 9px; font-weight: 700; }
+    .day-spacer { aspect-ratio: 1 / 1; }
+    .day-tile {
+      position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      aspect-ratio: 1 / 1; min-width: 0; padding: 2px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,.075); border-radius: 11px;
+      color: #8f879b; background: rgba(255,255,255,.035); cursor: default;
+      -webkit-tap-highlight-color: transparent; transition: transform .18s, border-color .18s, background .18s;
+    }
+    .day-tile.available { color: #f6eaf1; border-color: rgba(247,165,184,.24); background: linear-gradient(145deg, rgba(237,120,153,.14), rgba(255,255,255,.045)); cursor: pointer; }
+    .day-tile.available:active { transform: scale(.93); }
+    .day-tile.is-opened { border-color: rgba(243,212,156,.3); background: linear-gradient(145deg, rgba(243,212,156,.16), rgba(237,120,153,.09)); }
+    .day-tile.is-today { border-color: rgba(255,219,167,.92); box-shadow: 0 0 0 1px rgba(255,219,167,.19), 0 0 15px rgba(243,212,156,.12); }
+    .day-number { font-size: 13px; line-height: 1; font-weight: 750; }
+    .day-symbol { position: absolute; right: 4px; bottom: 2px; color: #f3d49c; font-size: 8px; line-height: 1; }
+    .day-lock { position: absolute; right: 4px; bottom: 2px; color: #70687d; font-size: 8px; line-height: 1; }
+    .legend { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-top: 14px; color: #91899c; font-size: 9px; }
+    .legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .legend-dot { width: 7px; height: 7px; border-radius: 3px; border: 1px solid rgba(247,165,184,.58); background: rgba(237,120,153,.22); }
+    .legend-dot.gold { border-color: rgba(243,212,156,.8); background: rgba(243,212,156,.25); }
+    .legend-lock { font-size: 9px; }
+    .footer-note { padding: 24px 10px 8px; text-align: center; color: #716a7c; font-size: 10px; line-height: 1.6; }
+    .footer-note .star { display: block; margin-bottom: 6px; color: #d5b77f; font-size: 15px; }
+
+    .modal-backdrop {
+      position: fixed; z-index: 10; inset: 0; display: grid; place-items: end center; padding: 16px 12px calc(12px + var(--safe-bottom));
+      background: rgba(9,7,15,.74); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      opacity: 0; visibility: hidden; transition: opacity .22s, visibility .22s;
+    }
+    .modal-backdrop.open { opacity: 1; visibility: visible; }
+    .surprise-modal {
+      position: relative; width: min(100%, 450px); max-height: min(82vh, 690px); overflow: auto;
+      padding: 23px 22px 20px; border: 1px solid rgba(255,255,255,.14); border-radius: 25px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(206, 115, 151, .2), transparent 37%),
+        linear-gradient(155deg, #282039, #191526 70%);
+      box-shadow: 0 22px 70px rgba(0,0,0,.5); transform: translateY(18px) scale(.98); transition: transform .25s cubic-bezier(.2,.8,.2,1);
+      text-align: center;
+    }
+    .modal-backdrop.open .surprise-modal { transform: translateY(0) scale(1); }
+    .modal-close {
+      position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; border: 1px solid rgba(255,255,255,.1); border-radius: 50%;
+      color: #ddd2e2; background: rgba(255,255,255,.055); font-size: 19px; line-height: 1; cursor: pointer;
+    }
+    .modal-icon {
+      width: 76px; height: 76px; display: grid; place-items: center; margin: 6px auto 15px;
+      border: 1px solid rgba(243,212,156,.3); border-radius: 25px; background: linear-gradient(145deg, rgba(243,212,156,.15), rgba(237,120,153,.12));
+      font-size: 37px; box-shadow: 0 12px 28px rgba(0,0,0,.17), inset 0 1px rgba(255,255,255,.11);
+    }
+    .modal-kicker { color: var(--gold); font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .surprise-modal h2 { margin: 9px 0 10px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(22px, 6vw, 28px); font-weight: 500; letter-spacing: -.03em; line-height: 1.15; }
+    .modal-copy { max-width: 330px; margin: 0 auto; color: #c9c0d0; font-size: 13px; line-height: 1.65; }
+    .little-mission { margin: 19px 0 17px; padding: 13px 14px; border: 1px solid rgba(255,255,255,.08); border-radius: 15px; background: rgba(255,255,255,.04); text-align: left; }
+    .mission-label { margin-bottom: 5px; color: var(--pink); font-size: 9px; font-weight: 800; letter-spacing: .15em; }
+    .mission-text { color: #e7dfea; font-size: 12px; line-height: 1.5; }
+    .modal-action { width: 100%; }
+    .modal-foot { margin-top: 12px; color: #82798c; font-size: 9px; }
+    .toast {
+      position: fixed; z-index: 20; left: 50%; bottom: calc(18px + var(--safe-bottom)); max-width: calc(100% - 32px);
+      padding: 11px 15px; border: 1px solid rgba(255,255,255,.12); border-radius: 12px;
+      color: #f8edf2; background: #292238; box-shadow: 0 8px 26px rgba(0,0,0,.3);
+      font-size: 12px; opacity: 0; pointer-events: none; transform: translate(-50%, 8px); transition: .2s;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .confetti { position: fixed; z-index: 15; top: -12px; width: 6px; height: 10px; border-radius: 2px; pointer-events: none; animation: fall 1.7s ease-in forwards; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    /* Snowy blue winter palette */
+    body {
+      background:
+        radial-gradient(ellipse at 50% -12%, rgba(148, 196, 246, .32), transparent 48%),
+        radial-gradient(ellipse at 100% 42%, rgba(150, 197, 243, .22), transparent 38%),
+        linear-gradient(180deg, #cfe2f6 0%, #dceafd 62%, #d2e4f8 100%);
+    }
+    .topbar { padding-top: 10px; }
+    .brand-mark {
+      border-color: rgba(115, 169, 214, .34);
+      background: linear-gradient(145deg, #ffffff, #e7f4ff);
+      color: #5798d8;
+      box-shadow: 0 5px 20px rgba(98, 160, 216, .13);
+    }
+    .brand-name .brand-highlight { color: #397db8; }
+    .brand-name .brand-snowflake { font-size: 12px; line-height: 1; }
+    .season-chip { border-color: rgba(93, 145, 193, .2); color: #486b8f; background: rgba(255,255,255,.72); }
+    .hero {
+      border-color: rgba(107, 160, 207, .25);
+      background:
+        radial-gradient(circle at 90% 25%, rgba(255, 255, 255, .94), transparent 26%),
+        radial-gradient(circle at 78% 80%, rgba(153, 205, 246, .68), transparent 39%),
+        linear-gradient(135deg, #fbfdff 0%, #e8f5ff 45%, #cde7fb 100%);
+      box-shadow: 0 18px 48px rgba(76, 125, 170, .13), inset 0 1px rgba(255,255,255,.95);
+    }
+    .hero::before { border-color: rgba(104, 154, 199, .15); box-shadow: 0 0 0 18px rgba(255,255,255,.22), 0 0 0 38px rgba(255,255,255,.14); }
+    .hero::after { background: radial-gradient(circle, rgba(255,255,255,.95), rgba(162,208,244,.31) 43%, transparent 70%); }
+    .hero-topline { color: #547da3; }
+    .hero-topline .spark { color: #e7b64a; }
+    .ornament::before { background: linear-gradient(transparent, rgba(108,155,193,.82)); }
+    .ornament-ball {
+      background: radial-gradient(circle at 31% 25%, #ffffff 0, #d8eeff 25%, #93c8ef 65%, #5d9ac9 100%);
+      border-color: rgba(255,255,255,.9);
+      box-shadow: inset -9px -11px 17px rgba(54,101,144,.17), 0 11px 26px rgba(71,119,162,.18), 0 0 31px rgba(122,190,237,.24);
+    }
+    .ornament-ball::before { color: rgba(255,255,255,.96); text-shadow: 0 0 15px #ffffff; }
+    .ornament-cap { background: linear-gradient(90deg,#b5c8d8,#fff,#a8bfd2); }
+    .ornament-loop { border-color: #9bb5ca; }
+    .hero h1 { color: #243c59; }
+    .hero h1 span { color: #4f91cb; }
+    .hero-description { color: #5d7590; }
+    .hero-dates { color: #456b91; }
+    .hero-dates .date-dot { background: #70b5ec; }
+    .primary-button {
+      color: #315778;
+      background: linear-gradient(135deg, #ffffff, #e9f6ff 58%, #d8edff);
+      box-shadow: 0 7px 21px rgba(95, 154, 204, .18), inset 0 1px rgba(255,255,255,.98);
+    }
+    .hero-note { color: #6d829a; }
+    .progress-card { border-color: rgba(97, 151, 198, .22); background: linear-gradient(115deg, rgba(237,247,255,.98), rgba(222,240,255,.92)); box-shadow: 0 8px 24px rgba(76,125,170,.09), inset 0 1px rgba(255,255,255,.95); }
+    .progress-label { color: #435a76; }
+    .progress-count { color: #4b87bd; }
+    .progress-track { background: #e5eef7; }
+    .progress-fill { background: linear-gradient(90deg, #79b9e9, #a9dafa 70%, #f1d178); box-shadow: 0 0 12px rgba(117,177,220,.3); }
+    .calendar-section h2, .month-header h3 { color: #253d59; }
+    .eyebrow { color: #4b91c9; }
+    .section-note { color: #71869f; }
+    .month-card { border-color: rgba(97,151,198,.22); background: rgba(237,247,255,.96); box-shadow: 0 9px 24px rgba(76,125,170,.08); }
+    .month-meta { color: #8295aa; }
+    .weekday { color: #8297ad; }
+    .day-tile { border-color: rgba(91,134,172,.16); color: #7790a8; background: rgba(218,237,252,.68); }
+    .day-tile.available { color: #315a7c; border-color: rgba(89,157,211,.4); background: linear-gradient(145deg, rgba(194,227,251,.96), rgba(229,244,255,.98)); }
+    .day-tile.is-opened { border-color: rgba(218,177,73,.55); background: linear-gradient(145deg, rgba(255,245,207,.92), rgba(232,245,255,.88)); }
+    .day-tile.is-today { border-color: rgba(63,141,205,.9); box-shadow: 0 0 0 1px rgba(91,166,222,.18), 0 0 15px rgba(91,166,222,.18); }
+    .day-symbol { color: #d5a632; }
+    .day-lock { color: #9baabd; }
+    .legend { color: #72859b; }
+    .legend-dot { border-color: rgba(90,158,210,.6); background: rgba(146,204,244,.34); }
+    .legend-dot.gold { border-color: rgba(218,177,73,.8); background: rgba(245,217,141,.48); }
+    .footer-note { color: #7c8ea2; }
+    .footer-note .star { color: #d6ad4e; }
+    .modal-backdrop { background: rgba(43,70,100,.34); }
+    .surprise-modal {
+      border-color: rgba(107,160,207,.25);
+      background: radial-gradient(circle at 50% 0%, rgba(202,232,253,.8), transparent 42%), linear-gradient(155deg, #ffffff, #f0f8ff 76%);
+      box-shadow: 0 22px 70px rgba(48,86,122,.25);
+    }
+    .modal-close { border-color: rgba(89,137,179,.16); color: #49647f; background: rgba(232,243,252,.8); }
+    .modal-icon { border-color: rgba(117,174,218,.3); background: linear-gradient(145deg, #ffffff, #e2f2ff); box-shadow: 0 12px 28px rgba(72,119,160,.12), inset 0 1px #ffffff; }
+    .modal-kicker { color: #4d88bc; }
+    .modal-copy { color: #5e738b; }
+    .little-mission { border-color: rgba(99,150,192,.15); background: rgba(226,241,253,.68); }
+    .mission-label { color: #4a91c7; }
+    .mission-text { color: #394f68; }
+    .modal-foot { color: #8394a7; }
+    .toast { border-color: rgba(100,152,195,.22); color: #35516c; background: #f8fcff; box-shadow: 0 8px 26px rgba(48,86,122,.16); }
+
+    .snowfall {
+      position: fixed;
+      z-index: 5;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .snowflake {
+      position: absolute;
+      top: -18px;
+      left: var(--snow-left);
+      color: rgba(255,255,255,.84);
+      font-size: var(--snow-size);
+      font-style: normal;
+      line-height: 1;
+      text-shadow: 0 1px 4px rgba(61,103,145,.48);
+      opacity: 0;
+      animation: snow-drift var(--snow-duration) linear var(--snow-delay) infinite;
+      will-change: transform, opacity;
+    }
+    .snowflake::before { content: "❄"; }
+
+    .garland {
+      position: relative;
+      height: 52px;
+      margin-top: env(safe-area-inset-top, 0px);
+      margin-bottom: -4px;
+      pointer-events: none;
+    }
+    .garland svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .garland path { fill: none; stroke: #8da9c2; stroke-width: 1.6; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .garland .wire-highlight { stroke: rgba(255,255,255,.76); stroke-width: .7; }
+    .garland-bulb {
+      position: absolute;
+      z-index: 1;
+      top: var(--bulb-top);
+      left: var(--bulb-left);
+      width: 10px;
+      height: 13px;
+      border: 1px solid rgba(255,255,255,.92);
+      border-radius: 48% 48% 52% 52%;
+      background: radial-gradient(circle at 34% 27%, #fff 0 10%, color-mix(in srgb, var(--bulb-color) 76%, white) 37%, var(--bulb-color) 100%);
+      box-shadow: 0 0 4px 1px rgba(255,255,255,.8), 0 0 10px 2px var(--bulb-color);
+      transform: translateX(-50%);
+      animation: bulb-flicker 3.4s ease-in-out infinite;
+      animation-delay: var(--bulb-delay);
+    }
+    .garland-bulb::before { content: ""; position: absolute; left: 50%; top: -4px; width: 4px; height: 4px; border-radius: 2px 2px 0 0; background: linear-gradient(90deg,#8ba5bb,#f8fcff,#8ba5bb); transform: translateX(-50%); }
+    .garland-bulb::after { content: ""; position: absolute; top: 2px; left: 2px; width: 2px; height: 5px; border-radius: 99px; background: rgba(255,255,255,.82); }
+
+    @keyframes float { 0%,100% { transform: rotate(-1.5deg) translateY(0); } 50% { transform: rotate(1.5deg) translateY(2px); } }
+    @keyframes bulb-flicker {
+      0%, 100% { opacity: .82; filter: brightness(.96); transform: translateX(-50%) scale(.96); }
+      50% { opacity: 1; filter: brightness(1.16); transform: translateX(-50%) scale(1.04); }
+    }
+    @keyframes fall { to { transform: translateY(105vh) rotate(560deg); opacity: 0; } }
+    @keyframes snow-drift {
+      0% { transform: translate3d(0, -2vh, 0) rotate(0deg); opacity: 0; }
+      12% { opacity: .4; }
+      84% { opacity: .28; }
+      100% { transform: translate3d(var(--snow-drift), 110vh, 0) rotate(250deg); opacity: 0; }
+    }
+    @media (min-width: 600px) {
+      body { padding-top: 8px; }
+      .app-shell { width: min(100% - 48px, 520px); }
+      .hero { min-height: 322px; padding: 28px 27px 24px; }
+      .month-card { padding: 18px 17px 19px; }
+      .days-grid, .weekdays { gap: 7px; }
+      .day-tile { border-radius: 13px; }
+      .day-number { font-size: 14px; }
+      .modal-backdrop { place-items: center; }
+    }
+    @media (max-width: 370px) {
+      .app-shell { width: min(100% - 28px, 540px); }
+      .hero { padding: 22px 18px 19px; }
+      .ornament { right: 13px; transform: scale(.85); transform-origin: top right; }
+      .hero h1 { max-width: 255px; font-size: 34px; }
+      .hero-description { max-width: 230px; font-size: 12px; }
+      .month-card { padding-right: 9px; padding-left: 9px; }
+      .weekdays, .days-grid { gap: 4px; }
+    }
+    /* A little more winter depth: moonlight, snowy glass and a quiet alpine horizon. */
+    .app-shell { max-width: 560px; }
+    .brand-mark {
+      border-radius: 15px;
+      border-color: rgba(255,255,255,.8);
+      background: linear-gradient(145deg, rgba(255,255,255,.98), rgba(213,233,251,.9));
+      box-shadow: 0 7px 18px rgba(67,112,158,.14), inset 0 1px #fff;
+    }
+    .brand-emblem { display: block; width: 34px; height: 34px; }
+    .season-chip {
+      border-color: rgba(255,255,255,.8);
+      background: linear-gradient(145deg, rgba(255,255,255,.82), rgba(225,239,252,.76));
+      box-shadow: 0 4px 12px rgba(64,105,146,.06), inset 0 1px #fff;
+    }
+    .hero {
+      border-radius: 31px;
+      border-color: rgba(255,255,255,.88);
+      background:
+        radial-gradient(ellipse at 84% 18%, rgba(255,255,255,.94), transparent 23%),
+        radial-gradient(ellipse at 78% 78%, rgba(148,193,234,.48), transparent 42%),
+        linear-gradient(138deg, #f9fcff 0%, #e8f4ff 46%, #c6def4 100%);
+      box-shadow: 0 20px 48px rgba(52,94,137,.16), inset 0 1px rgba(255,255,255,.98);
+    }
+    .hero::before {
+      top: -42px;
+      right: -77px;
+      width: 222px;
+      height: 222px;
+      border-color: rgba(255,255,255,.43);
+      box-shadow: 0 0 0 18px rgba(255,255,255,.18), 0 0 0 38px rgba(255,255,255,.11);
+    }
+    .hero::after {
+      top: 47px;
+      right: 49px;
+      width: 165px;
+      height: 165px;
+      background: radial-gradient(circle, rgba(255,255,255,.78), rgba(159,204,239,.24) 48%, transparent 72%);
+      filter: blur(11px);
+    }
+    .winter-scene {
+      position: absolute;
+      z-index: -1;
+      right: -5px;
+      bottom: -1px;
+      width: 77%;
+      height: 146px;
+      opacity: .73;
+      pointer-events: none;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.28) 23%, #000 67%);
+      mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.28) 23%, #000 67%);
+    }
+    .winter-scene svg { display: block; width: 100%; height: 100%; }
+    .hero-topline, .hero h1, .hero-description, .hero-dates, .hero-footer { position: relative; z-index: 1; }
+    .ornament {
+      z-index: 1;
+      top: 12px;
+      right: 21px;
+      width: 82px;
+      height: 116px;
+      animation: float 6.4s ease-in-out infinite;
+    }
+    .ornament::before { top: -11px; height: 24px; }
+    .ornament-ball {
+      top: 29px;
+      left: 7px;
+      width: 68px;
+      height: 68px;
+      background: radial-gradient(circle at 30% 22%, #fff 0, #e7f4ff 28%, #acd0ed 68%, #6e9fc7 100%);
+      border-color: rgba(255,255,255,.96);
+      box-shadow: inset -7px -9px 14px rgba(59,103,145,.2), 0 8px 18px rgba(54,98,141,.2), 0 0 22px rgba(126,184,225,.24);
+    }
+    .ornament-ball::before { content: none; }
+    .ornament-cap { top: 22px; left: 31.5px; width: 19px; height: 11px; border-radius: 4px 4px 2px 2px; }
+    .ornament-loop { top: 14px; left: 35.5px; width: 11px; height: 10px; }
+    .ornament-pattern { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 1px 2px rgba(48,89,128,.22)); }
+    .pattern-ring { fill: none; stroke: rgba(255,255,255,.48); stroke-width: 1; }
+    .pattern-ice { fill: none; stroke: rgba(255,255,255,.96); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .pattern-center { fill: #fff; }
+    .pattern-star { fill: rgba(255,255,255,.9); }
+    .hero { min-height: 0; padding: 22px 22px 20px; }
+    .hero h1 { max-width: 265px; margin: 18px 0 8px; font-size: clamp(32px, 8.3vw, 40px); line-height: 1.02; }
+    .hero-description { max-width: 270px; font-size: 12.5px; line-height: 1.45; }
+    .hero-dates { margin-top: 12px; padding: 6px 9px; }
+    .hero-footer { gap: 9px; margin-top: 15px; }
+    .primary-button { min-height: 43px; padding: 0 14px; }
+    .hero-note { max-width: 100px; font-size: 9px; }
+    .progress-card { margin-top: 10px; padding: 14px 16px 13px; }
+    .progress-track { margin-top: 10px; }
+    .calendar-section { padding-top: 29px; }
+    .hero-topline {
+      width: fit-content;
+      padding: 7px 11px;
+      border: 1px solid rgba(255,255,255,.82);
+      border-radius: 99px;
+      color: #466f98;
+      background: rgba(255,255,255,.52);
+      box-shadow: inset 0 1px rgba(255,255,255,.95);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+    .hero h1 { text-shadow: 0 2px 16px rgba(255,255,255,.58); }
+    .hero-signature {
+      display: block;
+      margin-top: 7px;
+      color: #4e8fc6;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: clamp(11px, .34em, 14px);
+      font-style: normal;
+      font-weight: 750;
+      letter-spacing: .025em;
+      line-height: 1.25;
+      white-space: nowrap;
+      text-shadow: none;
+    }
+    .hero-description { max-width: 280px; color: #4f6984; }
+    .hero-dates {
+      padding: 7px 10px;
+      border: 1px solid rgba(255,255,255,.78);
+      border-radius: 99px;
+      background: rgba(255,255,255,.46);
+      box-shadow: inset 0 1px rgba(255,255,255,.88);
+    }
+    .primary-button {
+      min-height: 47px;
+      border: 1px solid rgba(255,255,255,.92);
+      border-radius: 15px;
+      color: #294d70;
+      background: linear-gradient(145deg, #fff 0%, #e8f4ff 58%, #d1e7fa 100%);
+      box-shadow: 0 8px 20px rgba(58,106,151,.18), inset 0 1px #fff;
+    }
+    .progress-card {
+      padding: 17px 18px 16px;
+      border-radius: 22px;
+      border-color: rgba(255,255,255,.88);
+      background: linear-gradient(145deg, rgba(250,253,255,.96), rgba(222,238,253,.9));
+      box-shadow: 0 12px 28px rgba(62,105,148,.1), inset 0 1px #fff;
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+    }
+    .progress-track { height: 6px; background: #d3e3f2; }
+    .progress-fill { background: linear-gradient(90deg, #73aee0, #9cccf0 72%, #e7c979); }
+    .calendar-section { padding-top: 40px; }
+    .section-heading { margin-bottom: 20px; }
+    .section-heading h2 { font-size: 29px; }
+    .eyebrow { letter-spacing: .16em; }
+    .month-card {
+      padding: 18px 15px 19px;
+      border-radius: 23px;
+      border-color: rgba(255,255,255,.9);
+      background: linear-gradient(145deg, rgba(248,252,255,.96), rgba(225,240,253,.92));
+      box-shadow: 0 13px 29px rgba(56,98,141,.1), inset 0 1px #fff;
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+    }
+    .month-header { margin-bottom: 16px; }
+    .month-header h3 { font-size: 21px; }
+    .month-meta { padding: 5px 8px; border-radius: 99px; color: #64809d; background: rgba(205,226,246,.56); }
+    .weekday { color: #7089a3; letter-spacing: .04em; }
+    .day-tile {
+      border-radius: 13px;
+      border-color: rgba(126,166,202,.22);
+      background: linear-gradient(145deg, rgba(218,235,250,.78), rgba(233,244,255,.88));
+      box-shadow: inset 0 1px rgba(255,255,255,.72);
+    }
+    .day-tile.available {
+      border-color: rgba(111,164,208,.42);
+      background: linear-gradient(145deg, #f4faff 0%, #e2f1ff 100%);
+      box-shadow: 0 3px 8px rgba(67,114,160,.08), inset 0 1px #fff;
+    }
+    .day-tile.is-opened {
+      border-color: rgba(218,177,73,.56);
+      background: linear-gradient(145deg, #fff9e9, #e8f4ff);
+      box-shadow: 0 3px 9px rgba(122,110,74,.08), inset 0 1px #fff;
+    }
+    .day-tile.is-today { border-color: #5e9fd2; box-shadow: 0 0 0 2px rgba(94,159,210,.17), 0 4px 12px rgba(74,135,187,.16); }
+    .day-number { font-size: 14px; }
+    .legend { gap: 18px; }
+    .footer-note { color: #6d839b; }
+    .surprise-modal {
+      border-radius: 29px;
+      border-color: rgba(255,255,255,.92);
+      background: radial-gradient(circle at 50% 0%, rgba(190,222,249,.72), transparent 46%), linear-gradient(155deg, #fbfdff, #eaf4ff 78%);
+      box-shadow: 0 25px 76px rgba(40,76,112,.28), inset 0 1px #fff;
+    }
+    .little-mission { border-radius: 17px; background: linear-gradient(145deg, rgba(227,241,253,.84), rgba(239,247,255,.9)); }
+    .modal-icon { border-radius: 24px; box-shadow: 0 12px 28px rgba(72,119,160,.14), inset 0 1px #fff; }
+    @media (hover: hover) {
+      .day-tile.available { transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+      .day-tile.available:hover { transform: translateY(-2px); box-shadow: 0 7px 15px rgba(67,114,160,.13), inset 0 1px #fff; }
+      .primary-button:hover { filter: brightness(1.025); transform: translateY(-1px); }
+    }
+
+    @media (max-width: 370px) {
+      .topbar { gap: 7px; }
+      .brand { gap: 7px; }
+      .brand-name { gap: 3px; font-size: 9px; letter-spacing: .02em; }
+      .brand-name .brand-highlight { font-size: 13px; }
+      .brand-name .brand-snowflake { font-size: 10px; }
+      .brand-caption { font-size: 9px; }
+      .season-chip { padding: 7px 8px; font-size: 8px; letter-spacing: .04em; }
+      .ornament { top: 13px; right: 10px; width: 72px; height: 106px; }
+      .ornament-ball { top: 27px; left: 6px; width: 60px; height: 60px; }
+      .ornament-cap { top: 21px; left: 27px; width: 18px; height: 10px; }
+      .ornament-loop { top: 13px; left: 30px; width: 11px; height: 9px; }
+      .hero { padding: 20px 18px 18px; }
+      .hero h1 { max-width: 225px; margin-top: 16px; font-size: 32px; }
+      .hero-description { max-width: 220px; font-size: 12px; }
+      .month-card { padding-right: 9px; padding-left: 9px; }
+    }
+    @media (min-width: 600px) {
+      .hero { padding: 25px 27px 22px; }
+      .hero h1 { font-size: 42px; }
+      .hero-description { font-size: 13px; }
+      .hero-footer { margin-top: 18px; }
+      .ornament { right: 28px; }
+    }
+    /* A unified, distinctive wordmark and a crisp hanging-bauble monogram. */
+    .brand { gap: 9px; }
+    .brand-mark {
+      flex: 0 0 40px;
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba(112, 164, 207, .32);
+      border-radius: 14px;
+      background: linear-gradient(145deg, #fff 0%, #eef8ff 58%, #dcefff 100%);
+      box-shadow: 0 5px 14px rgba(67,112,158,.13), inset 0 1px #fff;
+    }
+    .brand-emblem { width: 34px; height: 34px; }
+    .brand-name {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+      color: #20314a;
+      white-space: nowrap;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -.015em;
+      line-height: 1.1;
+    }
+    .brand-name .brand-highlight {
+      color: #397db8;
+      font-size: inherit;
+      letter-spacing: inherit;
+    }
+    .brand-caption { margin-top: 4px; color: #5a7896; font-size: 10px; font-weight: 500; letter-spacing: .015em; }
+    .season-chip {
+      border: 1px solid rgba(75,121,170,.18);
+      background: rgba(255,255,255,.55);
+      box-shadow: none;
+      font-size: 9px;
+      letter-spacing: .06em;
+    }
+    @media (max-width: 370px) {
+      .brand { gap: 7px; }
+      .brand-mark { flex-basis: 36px; width: 36px; height: 36px; }
+      .brand-emblem { width: 31px; height: 31px; }
+      .brand-name { gap: 3px; font-size: 12px; letter-spacing: -.01em; }
+      .brand-caption { font-size: 9px; }
+      .season-chip { padding: 7px 7px; font-size: 8px; letter-spacing: .035em; }
+    }
+
+    /* Quiet snow, one jewel: crisp surfaces, clear calendar states, warm-gold rewards. */
+    :root {
+      --bg: #07170f;
+      --ink: #1e3350;
+      --muted: #60758a;
+      --faint: #7f91a4;
+      --gold: #e3b85c;
+      --line: rgba(66,102,138,.14);
+    }
+    body {
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 50% -18%, rgba(255,255,255,.88), transparent 47%),
+        linear-gradient(180deg, #e5eef7 0%, #d7e5f3 100%);
+    }
+    .app-shell { position: relative; z-index: 1; }
+    .snowfall { z-index: 0; }
+    .snowflake {
+      width: var(--snow-size);
+      height: var(--snow-size);
+      color: transparent;
+      text-shadow: none;
+      background:
+        linear-gradient(0deg, transparent 44%, rgba(255,255,255,.78) 47% 53%, transparent 56%),
+        linear-gradient(60deg, transparent 44%, rgba(255,255,255,.78) 47% 53%, transparent 56%),
+        linear-gradient(120deg, transparent 44%, rgba(255,255,255,.78) 47% 53%, transparent 56%);
+    }
+    .snowflake::before { content: none; }
+    .topbar { padding-bottom: 14px; }
+    .brand-mark { border-color: rgba(112,164,207,.35); background: linear-gradient(145deg,#fff,#e6f2fc); }
+    .season-chip { color: #516e89; background: rgba(255,255,255,.5); }
+    .garland-bulb { box-shadow: 0 0 3px 1px rgba(255,255,255,.75), 0 0 8px 1px var(--bulb-color); }
+    .hero {
+      min-height: 0;
+      padding: 22px 24px 84px;
+      border-radius: 26px;
+      border-color: rgba(255,255,255,.9);
+      background: linear-gradient(145deg,#fbfdff 0%,#edf5fc 64%,#e4f0fa 100%);
+      box-shadow: 0 12px 30px rgba(37,72,108,.1), inset 0 1px #fff;
+    }
+    .hero::before, .hero::after { content: none; }
+    .winter-scene {
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 0;
+      width: 100%;
+      height: 90px;
+      opacity: 1;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    .hero-topline {
+      width: auto;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      color: #5d7893;
+      background: none;
+      box-shadow: none;
+      font-size: 10px;
+      letter-spacing: .13em;
+    }
+    .hero-topline::before { content: ""; width: 19px; height: 2px; flex: 0 0 19px; border-radius: 2px; background: var(--gold); }
+    .hero h1 {
+      max-width: 270px;
+      margin: 17px 0 10px;
+      color: #1e3350;
+      font-size: clamp(34px, 8.6vw, 41px);
+      line-height: 1.08;
+      letter-spacing: -.04em;
+      text-shadow: none;
+    }
+    .hero-description { max-width: 280px; color: #526a84; font-size: 14px; line-height: 1.5; }
+    .hero-dates { display: none; }
+    .hero-footer { flex-direction: column; align-items: flex-start; gap: 0; margin-top: 12px; }
+    .primary-button {
+      min-height: 48px;
+      padding: 0 20px;
+      border: 0;
+      border-radius: 15px;
+      color: #fff;
+      background: linear-gradient(135deg,#477fae,#326b9c);
+      box-shadow: 0 7px 16px rgba(48,103,151,.2);
+      font-size: 14px;
+      font-weight: 750;
+    }
+    .hero-note { max-width: none; color: #617991; font-size: 12px; line-height: 1.4; }
+    .ornament {
+      top: 0;
+      right: 20px;
+      z-index: 0;
+      width: 78px;
+      height: 118px;
+      opacity: 1;
+      transform: none;
+      transform-origin: 50% 0;
+      animation: float 6.4s ease-in-out infinite;
+    }
+    .ornament::before {
+      top: 0;
+      left: 50%;
+      width: 2px;
+      height: 26px;
+      border-radius: 2px;
+      background: linear-gradient(180deg,rgba(120,158,192,.2),rgba(96,140,182,.88));
+      transform: translateX(-50%);
+    }
+    .ornament-loop { top: 24px; left: 33px; width: 12px; height: 11px; border: 2px solid #8ba9c4; border-bottom: 0; border-radius: 10px 10px 0 0; }
+    .ornament-cap {
+      top: 33px;
+      left: 28px;
+      width: 22px;
+      height: 12px;
+      border-radius: 5px 5px 2px 2px;
+      background: linear-gradient(90deg,#93aec6 0%,#f2f8ff 45%,#c8dcec 70%,#829db6 100%);
+      box-shadow: inset 0 -2px 2px rgba(46,80,112,.3),0 1px 2px rgba(46,80,112,.2);
+    }
+    .ornament-ball {
+      top: 42px;
+      left: 4px;
+      width: 70px;
+      height: 70px;
+      background: radial-gradient(circle at 32% 24%,#fff 0%,#eef8ff 16%,#bcdcf4 48%,#7fb0d8 80%,#4d82ae 100%);
+      border: 1px solid rgba(255,255,255,.92);
+      box-shadow: inset -8px -10px 16px rgba(38,78,112,.3),inset 6px 8px 14px rgba(255,255,255,.55),0 8px 16px rgba(42,82,120,.22);
+    }
+    .ornament-ball::after {
+      content: "";
+      position: absolute;
+      top: 9px;
+      left: 13px;
+      width: 24px;
+      height: 15px;
+      border-radius: 50%;
+      transform: rotate(-24deg);
+      background: radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.95),rgba(255,255,255,0) 70%);
+    }
+    .hero-topline { max-width: calc(100% - 86px); white-space: nowrap; }
+    .hero h1 { max-width: 230px; font-size: clamp(30px,7.8vw,34px); }
+    .progress-card {
+      margin-top: 12px;
+      padding: 16px 18px 15px;
+      border: 1px solid rgba(255,255,255,.92);
+      border-radius: 20px;
+      background: #f8fbfe;
+      box-shadow: 0 8px 22px rgba(37,72,108,.075);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+    .progress-label { color: #435b74; font-size: 13px; }
+    .progress-count { color: #1e3350; font-family: Georgia,"Times New Roman",serif; font-size: 21px; }
+    .progress-track { height: 8px; margin-top: 11px; background: #e2eaf2; }
+    .progress-fill { background: linear-gradient(90deg,#d8ad4f,#eccf83); box-shadow: 0 0 9px rgba(227,184,92,.24); }
+    .progress-sub { color: #70839a; font-size: 11px; }
+    .calendar-section { padding-top: 32px; }
+    .section-heading { display: block; margin-bottom: 14px; }
+    .eyebrow { margin-bottom: 5px; color: #607f9e; font-size: 10px; letter-spacing: .13em; }
+    .section-heading h2 { color: #1e3350; font-size: 29px; }
+    .section-note { margin-top: 5px; color: #61788f; font-size: 13px; line-height: 1.45; text-align: left; }
+    .month-card {
+      margin-top: 13px;
+      padding: 18px 8px 17px;
+      border: 1px solid rgba(255,255,255,.96);
+      border-radius: 21px;
+      background: #f8fbfe;
+      box-shadow: 0 8px 20px rgba(37,72,108,.07);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+    #months > .month-card:first-child { border-top: 3px solid var(--gold); padding-top: 16px; }
+    #months > .month-card:last-child { background: linear-gradient(150deg,#f6faff,#edf4fa); }
+    .month-header { margin: 0 3px 14px; }
+    .month-header h3 { color: #233c58; font-size: 22px; }
+    .month-meta { padding: 0; color: #71869b; background: none; font-size: 11px; }
+    .weekdays, .days-grid { gap: 5px; }
+    .weekdays { margin-bottom: 8px; }
+    .weekday { color: #74889e; font-size: 10px; letter-spacing: .06em; }
+    .day-tile {
+      border: 1px solid transparent;
+      border-radius: 13px;
+      color: #8595a7;
+      background: rgba(49,106,156,.075);
+      box-shadow: none;
+    }
+    .day-number { font-size: 15px; font-weight: 700; }
+    .day-tile.available {
+      color: #315a7c;
+      border-color: #93b8d8;
+      background: #fff;
+      box-shadow: 0 2px 6px rgba(37,72,108,.055);
+    }
+    .day-tile.is-opened {
+      color: #234765;
+      border-color: #7fa9ca;
+      background: linear-gradient(145deg,#bdd9ee,#a5c8e2);
+      box-shadow: 0 3px 8px rgba(57,104,145,.16), inset 0 1px rgba(255,255,255,.65);
+    }
+    .day-tile.is-today { outline: 2px solid #1e3350; outline-offset: 1px; }
+    .day-tile:focus-visible { outline: 3px solid #397db8; outline-offset: 2px; }
+    .legend { justify-content: flex-start; gap: 16px; margin-top: 15px; color: #61788f; font-size: 11px; }
+    .legend span { gap: 6px; }
+    .legend-dot { width: 12px; height: 12px; border-radius: 4px; border: 1px solid #93b8d8; background: #fff; }
+    .legend-dot.legend-opened { border-color: #7fa9ca; background: #a5c8e2; }
+    .legend-dot.legend-upcoming { border-color: transparent; background: rgba(49,106,156,.12); }
+    .footer-note { padding: 30px 12px 10px; color: #647b92; font-size: 12px; line-height: 1.7; }
+    .modal-backdrop { background: rgba(22,40,64,.56); }
+    .surprise-modal {
+      border-radius: 28px;
+      border-color: rgba(255,255,255,.95);
+      background: linear-gradient(160deg,#fff 0%,#f3f8fc 100%);
+      box-shadow: 0 22px 65px rgba(22,40,64,.25);
+    }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; text-align: left; }
+    .modal-kicker { color: #5e7892; font-size: 11px; font-weight: 700; letter-spacing: .01em; text-transform: none; }
+    .modal-close { position: static; flex: 0 0 42px; width: 42px; height: 42px; border-color: rgba(80,117,151,.16); color: #3f5d78; background: #edf4fa; font-size: 22px; }
+    .surprise-modal h2 { color: #347caf; }
+    .modal-icon {
+      width: 66px;
+      height: 66px;
+      margin: 4px auto 15px;
+      border: 0;
+      border-radius: 50%;
+      background: linear-gradient(145deg,#78b9e8,#347caf);
+      box-shadow: 0 8px 18px rgba(52,124,175,.25), inset 0 1px rgba(255,255,255,.65);
+    }
+    .modal-icon svg { display: block; width: 32px; height: 32px; }
+    .modal-icon path { fill: #fff; }
+    .modal-copy { max-width: 330px; color: #536b83; font-size: 15px; line-height: 1.6; }
+    @media (max-width: 370px) {
+      .app-shell { width: min(100% - 28px, 540px); }
+      .hero { padding: 20px 18px 80px; }
+      .hero h1 { max-width: 185px; font-size: 26px; }
+      .hero-topline { max-width: calc(100% - 68px); font-size: 9px; letter-spacing: .1em; }
+      .ornament { right: 14px; width: 70px; height: 108px; }
+      .ornament::before { height: 22px; }
+      .ornament-loop { top: 20px; left: 29px; width: 12px; height: 10px; }
+      .ornament-cap { top: 28px; left: 25px; width: 20px; height: 11px; }
+      .ornament-ball { top: 37px; left: 3px; width: 64px; height: 64px; }
+      .ornament-ball::after { top: 8px; left: 11px; width: 22px; height: 13px; }
+      .month-card { padding-right: 7px; padding-left: 7px; }
+      .weekdays, .days-grid { gap: 4px; }
+    }
+
+    /* Deep forest night with a soft emerald aurora; keep the gift cards bright and readable. */
+    html { background: #07170f; }
+    body {
+      color: #e7f1e9;
+      background:
+        radial-gradient(ellipse at 50% -8%, rgba(57,132,91,.34), transparent 43%),
+        radial-gradient(ellipse at 0% 45%, rgba(21,105,67,.28), transparent 39%),
+        radial-gradient(ellipse at 100% 76%, rgba(39,99,68,.23), transparent 37%),
+        linear-gradient(180deg, #050d09 0%, #0a2116 48%, #07150f 100%);
+    }
+    .brand-name { color: #edf6ef; }
+    .brand-name .brand-highlight { color: #b9e7c6; }
+    .brand-caption { color: #a8c6b0; }
+    .season-chip {
+      border-color: rgba(171,220,185,.24);
+      color: #d9eadc;
+      background: rgba(13,39,25,.68);
+      box-shadow: 0 5px 18px rgba(0,0,0,.12), inset 0 1px rgba(255,255,255,.08);
+    }
+    .garland path { stroke: #739982; }
+    .garland .wire-highlight { stroke: rgba(226,245,230,.56); }
+    .calendar-section h2 { color: #f0f6f1; }
+    .calendar-section .eyebrow { color: #a9d4b2; }
+    .section-note { color: #c0d2c4; }
+    .legend { color: #c2d2c6; }
+    .footer-note { color: #b1c8b8; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .snowflake { animation-duration: var(--snow-duration) !important; animation-iteration-count: infinite !important; }
+    }
+  </style>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+  <div class="snowfall" aria-hidden="true">
+    <i class="snowflake" style="--snow-left:4%;--snow-size:9px;--snow-duration:25s;--snow-delay:-9s;--snow-drift:18px"></i>
+    <i class="snowflake" style="--snow-left:11%;--snow-size:7px;--snow-duration:29s;--snow-delay:-17s;--snow-drift:-14px"></i>
+    <i class="snowflake" style="--snow-left:18%;--snow-size:11px;--snow-duration:23s;--snow-delay:-5s;--snow-drift:22px"></i>
+    <i class="snowflake" style="--snow-left:26%;--snow-size:8px;--snow-duration:31s;--snow-delay:-21s;--snow-drift:-18px"></i>
+    <i class="snowflake" style="--snow-left:34%;--snow-size:10px;--snow-duration:27s;--snow-delay:-13s;--snow-drift:16px"></i>
+    <i class="snowflake" style="--snow-left:42%;--snow-size:7px;--snow-duration:24s;--snow-delay:-3s;--snow-drift:-22px"></i>
+    <i class="snowflake" style="--snow-left:50%;--snow-size:9px;--snow-duration:32s;--snow-delay:-25s;--snow-drift:14px"></i>
+    <i class="snowflake" style="--snow-left:58%;--snow-size:8px;--snow-duration:26s;--snow-delay:-16s;--snow-drift:-17px"></i>
+    <i class="snowflake" style="--snow-left:66%;--snow-size:11px;--snow-duration:30s;--snow-delay:-11s;--snow-drift:20px"></i>
+    <i class="snowflake" style="--snow-left:74%;--snow-size:7px;--snow-duration:22s;--snow-delay:-7s;--snow-drift:-15px"></i>
+    <i class="snowflake" style="--snow-left:82%;--snow-size:10px;--snow-duration:28s;--snow-delay:-20s;--snow-drift:19px"></i>
+    <i class="snowflake" style="--snow-left:90%;--snow-size:8px;--snow-duration:24s;--snow-delay:-14s;--snow-drift:-20px"></i>
+    <i class="snowflake" style="--snow-left:97%;--snow-size:9px;--snow-duration:33s;--snow-delay:-27s;--snow-drift:12px"></i>
+  </div>
+  <main class="app-shell">
+    <div class="garland" aria-hidden="true">
+      <svg viewBox="0 0 500 50" preserveAspectRatio="none">
+        <path d="M0 6 C125 43 375 43 500 6"></path>
+        <path class="wire-highlight" d="M0 5 C125 42 375 42 500 5"></path>
+      </svg>
+      <i class="garland-bulb" style="--bulb-left:3%;--bulb-top:12px;--bulb-color:#a9cdee;--bulb-delay:-.2s"></i>
+      <i class="garland-bulb" style="--bulb-left:15%;--bulb-top:23px;--bulb-color:#e3b85c;--bulb-delay:-1.1s"></i>
+      <i class="garland-bulb" style="--bulb-left:28%;--bulb-top:32px;--bulb-color:#91bfe5;--bulb-delay:-.6s"></i>
+      <i class="garland-bulb" style="--bulb-left:41%;--bulb-top:36px;--bulb-color:#e3b85c;--bulb-delay:-1.7s"></i>
+      <i class="garland-bulb" style="--bulb-left:54%;--bulb-top:37px;--bulb-color:#c5def3;--bulb-delay:-.9s"></i>
+      <i class="garland-bulb" style="--bulb-left:67%;--bulb-top:34px;--bulb-color:#e3b85c;--bulb-delay:-1.4s"></i>
+      <i class="garland-bulb" style="--bulb-left:80%;--bulb-top:27px;--bulb-color:#91bfe5;--bulb-delay:-.4s"></i>
+      <i class="garland-bulb" style="--bulb-left:92%;--bulb-top:17px;--bulb-color:#e3b85c;--bulb-delay:-1.9s"></i>
+      <i class="garland-bulb" style="--bulb-left:97%;--bulb-top:12px;--bulb-color:#a9cdee;--bulb-delay:-.8s"></i>
+    </div>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg class="brand-emblem" viewBox="0 0 48 48" fill="none" role="img" aria-label="ChangGram">
+            <defs>
+              <linearGradient id="brand-ice" x1="10" y1="10" x2="38" y2="43" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"></stop><stop offset="1" stop-color="#c5e2f7"></stop></linearGradient>
+            </defs>
+            <circle cx="24" cy="24" r="20" fill="url(#brand-ice)" stroke="#fff" stroke-width="1.5"></circle>
+            <path d="M13 20a12 12 0 0 1 10-8" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".9"></path>
+            <text x="24" y="29" text-anchor="middle" fill="#2f6ba3" font-family="Georgia,serif" font-size="13" font-weight="700" letter-spacing="-.8">CG</text>
+            <path d="m36 9 1.3 3.2 3.2 1.3-3.2 1.3L36 18l-1.3-3.2-3.2-1.3 3.2-1.3z" fill="#e3b85c"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name"><span class="brand-highlight">ChangGram</span><span>Wonders</span></div>
+          <div class="brand-caption">зимний календарь чудес</div>
+        </div>
+      </div>
+      <div class="season-chip" id="seasonChip">45 ДНЕЙ ЗИМЫ</div>
+    </header>
+
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="ornament" aria-hidden="true">
+        <div class="ornament-loop"></div>
+        <div class="ornament-cap"></div>
+        <div class="ornament-ball">
+          <svg class="ornament-pattern" viewBox="0 0 82 82">
+            <circle class="pattern-ring" cx="41" cy="41" r="29"></circle>
+            <path class="pattern-ice" d="M41 22v38M24.5 31.5l33 19M24.5 50.5l33-19M41 22l-5 6m5-6 5 6m-5 32-5-6m5 6 5-6M24.5 31.5h8m-8-0 2 7m30-7h-8m8 0-2 7m-30 12h8m-8 0 2-7m30 7h-8m8 0-2-7"></path>
+            <circle class="pattern-center" cx="41" cy="41" r="3"></circle>
+            <path class="pattern-star" d="m18 17 2 4.5 4.5 2-4.5 2L18 30l-2-4.5-4.5-2 4.5-2zM64 51l1.5 3.5L69 56l-3.5 1.5L64 61l-1.5-3.5L59 56l3.5-1.5z"></path>
+          </svg>
+        </div>
+      </div>
+      <div class="winter-scene" aria-hidden="true">
+        <svg viewBox="0 0 360 90" preserveAspectRatio="xMidYMax meet">
+          <path d="M0 77 55 49 91 67 151 21 214 74 271 44 360 77V90H0Z" fill="#7fa8d0" opacity=".58"></path>
+          <path d="M0 77 55 49 91 67 151 21 214 74 271 44 360 77" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" opacity=".72"></path>
+          <path d="m119 45 32-24 34 29-23-8-12 5-11-7-11 7Z" fill="#fff" opacity=".96"></path>
+          <path d="M0 83 69 63l42 16 79-33 60 37 59-26 51 20v13H0Z" fill="#d5e7f6" opacity=".96"></path>
+          <path d="M0 87 91 73l45 11 69-22 65 20 49-15 41 14v9H0Z" fill="#9fbfdb" opacity=".68"></path>
+          <circle cx="236" cy="24" r="1.5" fill="#fff" opacity=".9"></circle><circle cx="325" cy="34" r="1.3" fill="#fff" opacity=".9"></circle><circle cx="198" cy="39" r="1" fill="#fff" opacity=".9"></circle>
+        </svg>
+      </div>
+      <div class="hero-topline">ПОДАРОК КАЖДЫЙ ДЕНЬ</div>
+      <h1 id="heroTitle">Пусть зима<br>будет чудесной</h1>
+      <p class="hero-description">45 дней зимних подарков — с 18 декабря по 31 января.</p>
+      <div class="hero-dates"><span>18 декабря</span><span class="date-dot"></span><span>31 января</span><span class="date-dot"></span><span id="seasonYears"></span></div>
+      <div class="hero-footer">
+        <span class="hero-note" id="heroNote">45 дней маленьких поводов для радости</span>
+      </div>
+    </section>
+
+    <section class="progress-card" aria-label="Твой прогресс">
+      <div class="progress-top"><span class="progress-label">Коллекция твоих подарков</span><span class="progress-count" id="progressCount">0 / 45</span></div>
+      <div class="progress-track" role="progressbar" aria-label="Открытые подарки календаря" aria-valuemin="0" aria-valuemax="45" aria-valuenow="0" id="progressBar"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-sub" id="progressSub">Каждый открытый сюрприз останется здесь</div>
+    </section>
+
+    <section class="calendar-section" id="calendar" aria-labelledby="calendarTitle">
+      <div class="section-heading">
+        <div><div class="eyebrow">ЗИМНИЙ АДВЕНТ</div><h2 id="calendarTitle">Календарь подарков</h2></div>
+        <div class="section-note">Открывай по одному — внутри ждёт тёплое пожелание.</div>
+      </div>
+      <div id="months"></div>
+      <div class="legend" aria-label="Обозначения">
+        <span><i class="legend-dot legend-open"></i>доступно</span>
+        <span><i class="legend-dot legend-opened"></i>открыто</span>
+        <span><i class="legend-dot legend-upcoming"></i>позже</span>
+      </div>
+    </section>
+
+    <footer class="footer-note">Пусть эта зима запомнится тёплыми моментами.<br>Возвращайся к тем, что особенно дороги.</footer>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <section class="surprise-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalCopy">
+      <div class="modal-header">
+        <div class="modal-kicker" id="modalKicker">Подарок 1 из 45 · 18 декабря</div>
+        <button class="modal-close" id="modalClose" type="button" aria-label="Закрыть">×</button>
+      </div>
+      <div class="modal-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="m24 4 5.5 12.6L43 18.5l-10.2 9.1L35.5 42 24 35.1 12.5 42l2.7-14.4L5 18.5l13.5-1.9z"></path></svg></div>
+      <h2 id="modalTitle">Chang Stars</h2>
+      <p class="modal-copy" id="modalCopy"></p>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const surprises = [
+        { title: '500 Chang Stars', copy: 'Пусть эта зима начнётся с доброго знака и принесёт тебе много поводов улыбаться.' },
+        { title: '500 Chang Stars', copy: 'Желаю, чтобы рядом всегда был человек, с которым можно разделить хорошую новость.' },
+        { title: '750 Chang Stars', copy: 'Пусть в твоих планах найдётся место мечтам, а сил хватает на всё важное.' },
+        { title: '1 000 Chang Stars', copy: 'Пусть сегодня случится маленькая радость, которая останется с тобой надолго.' },
+        { title: '1 250 Chang Stars', copy: 'Желаю тебе тёплых встреч, добрых слов и уютных вечеров.' },
+        { title: '1 500 Chang Stars', copy: 'Пусть каждый твой шаг приближает к тому, о чём ты давно мечтаешь.' },
+        { title: '1 750 Chang Stars', copy: 'Пусть в сердце будет спокойно, дома — уютно, а рядом — самые дорогие люди.' },
+        { title: '2 000 Chang Stars', copy: 'Желаю побольше приятных сюрпризов и поменьше поводов для тревог.' },
+        { title: '2 250 Chang Stars', copy: 'Пусть этот день напомнит, как много хорошего ты уже создал вокруг себя.' },
+        { title: '2 500 Chang Stars', copy: 'Желаю верить в себя так же сильно, как в тебя верят близкие.' },
+        { title: '2 750 + 3 000 Chang Stars', copy: 'Пусть щедрость этого дня вернётся к тебе улыбками, поддержкой и добрыми новостями.' },
+        { title: '3 250 Chang Stars', copy: 'Пусть впереди откроются возможности, которые окажутся лучше самых смелых ожиданий.' },
+        { title: '3 500 Chang Stars', copy: 'Желаю встречать каждый новый день с лёгким сердцем и надеждой.' },
+        { title: '10 000 Chang Stars', copy: 'Пусть новый год принесёт исполнение заветной мечты и много поводов гордиться собой.' },
+        { title: '4 000 Chang Stars', copy: 'Пусть первый день года задаст тон добру, спокойствию и приятным переменам.' },
+        { title: '500 Chang Stars', copy: 'Желаю сил для важных дел и доброты к себе в дни, когда хочется отдохнуть.' },
+        { title: '750 Chang Stars', copy: 'Пусть в твоей жизни будет больше людей, рядом с которыми тепло.' },
+        { title: '1 000 Chang Stars', copy: 'Желаю замечать свои успехи, даже если сейчас они кажутся совсем небольшими.' },
+        { title: '1 250 Chang Stars', copy: 'Пусть добро, которое ты даришь, возвращается к тебе теплом и заботой.' },
+        { title: '1 500 Chang Stars', copy: 'Пусть мечты понемногу становятся планами, а планы — счастливыми воспоминаниями.' },
+        { title: '1 750 Chang Stars', copy: 'Желаю вдохновения для новых начинаний и радости от каждого шага.' },
+        { title: '2 000 Chang Stars', copy: 'Пусть этот день напомнит: ты не один, и рядом есть те, кому ты дорог.' },
+        { title: '2 250 Chang Stars', copy: 'Желаю ясных мыслей, добрых встреч и новостей, от которых становится светлее.' },
+        { title: '2 500 Chang Stars', copy: 'Пусть удача найдёт тебя вовремя, а рядом будут надёжные люди.' },
+        { title: '2 750 Chang Stars', copy: 'Пусть забота о других всегда оставляет место нежности и заботе о себе.' },
+        { title: '3 000 Chang Stars', copy: 'Желаю лёгкости в делах и уюта в каждом вечере.' },
+        { title: '3 250 Chang Stars', copy: 'Пусть впереди ждут возможности, от которых загораются глаза.' },
+        { title: '3 500 Chang Stars', copy: 'Желаю чаще замечать, как далеко ты уже прошёл, и гордиться своим путём.' },
+        { title: '3 750 Chang Stars', copy: 'Пусть рядом всегда будут люди, умеющие поддержать даже без лишних слов.' },
+        { title: '4 000 Chang Stars', copy: 'Желаю находить вдохновение в простых вещах и смело мечтать о большем.' },
+        { title: '500 Chang Stars', copy: 'Пусть каждый день приносит хотя бы одну добрую новость и повод улыбнуться.' },
+        { title: '750 Chang Stars', copy: 'Желаю здоровья, спокойствия и счастливых мгновений рядом с близкими.' },
+        { title: '1 000 Chang Stars', copy: 'Пусть всё важное складывается в твою пользу — шаг за шагом.' },
+        { title: '1 250 Chang Stars', copy: 'Желаю тёплых разговоров, искреннего смеха и приятных вечеров.' },
+        { title: '1 500 Chang Stars', copy: 'Пусть доброта, которую ты несёшь, делает мир вокруг чуточку светлее.' },
+        { title: '1 750 Chang Stars', copy: 'Желаю смело выбирать то, что делает тебя счастливее.' },
+        { title: '2 000 Chang Stars', copy: 'Пусть у тебя всегда находится время на отдых, любимых людей и себя.' },
+        { title: '2 250 Chang Stars', copy: 'Желаю приятных перемен и веры в то, что хорошее уже близко.' },
+        { title: '2 500 Chang Stars', copy: 'Пусть внутри будет уверенность: ты справишься со всем в своём темпе.' },
+        { title: '2 750 Chang Stars', copy: 'Желаю собирать моменты, к которым захочется возвращаться с улыбкой.' },
+        { title: '3 000 Chang Stars', copy: 'Пусть твои таланты находят применение и добрый отклик.' },
+        { title: '3 250 Chang Stars', copy: 'Желаю, чтобы сегодня и всегда у тебя было много поводов для благодарности.' },
+        { title: '3 500 Chang Stars', copy: 'Пусть эта зима оставит после себя тепло, радость и вдохновение.' },
+        { title: '3 750 Chang Stars', copy: 'Желаю, чтобы впереди было больше светлых дней и приятных встреч.' },
+        { title: '5 000 Chang Stars', copy: 'Пусть всё хорошее, что принесла эта зима, останется с тобой и согревает весь год.' }
+      ];
+
+      const STORAGE_KEY = 'quiet-wonder-advent-opened-v1';
+      const moscowDateTime = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Europe/Moscow', year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
+      });
+      function moscowParts(date = new Date()) {
+        return Object.fromEntries(moscowDateTime.formatToParts(date).map(({ type, value }) => [type, value]));
+      }
+      function moscowCalendarDate(date = new Date()) {
+        const parts = moscowParts(date);
+        return new Date(Number(parts.year), Number(parts.month) - 1, Number(parts.day));
+      }
+      const todayDate = moscowCalendarDate();
+      const seasonStartYear = todayDate.getMonth() === 0 ? todayDate.getFullYear() - 1 : todayDate.getMonth() === 11 ? todayDate.getFullYear() : todayDate.getFullYear() + 1;
+      const startDate = new Date(seasonStartYear, 11, 18);
+      const endDate = new Date(seasonStartYear + 1, 0, 31);
+      const seasonId = `${seasonStartYear}-${seasonStartYear + 1}`;
+      const allDays = [];
+      for (let day = 18; day <= 31; day++) allDays.push(new Date(seasonStartYear, 11, day));
+      for (let day = 1; day <= 31; day++) allDays.push(new Date(seasonStartYear + 1, 0, day));
+
+      const monthNames = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+      const monthLong = ['Декабрь', 'Январь'];
+      const weekdays = ['ПН', 'ВТ', 'СР', 'ЧТ', 'ПТ', 'СБ', 'ВС'];
+      const dateKey = (date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+      const storage = loadOpened();
+      const opened = new Set(storage[seasonId] || []);
+      let previousFocus = null;
+      let toastTimer;
+
+      function loadOpened() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
+        catch { return {}; }
+      }
+
+      function saveOpened() {
+        storage[seasonId] = [...opened];
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(storage)); }
+        catch { showToast('Не удалось сохранить прогресс. Проверь настройки хранения данных в браузере.'); }
+      }
+
+      function haptic(style = 'light') {
+        try { window.Telegram?.WebApp?.HapticFeedback?.impactOccurred(style); } catch { /* Telegram bridge is optional. */ }
+      }
+
+      function renderCalendar() {
+        const monthsRoot = document.getElementById('months');
+        const chunks = [allDays.slice(0, 14), allDays.slice(14)];
+        monthsRoot.innerHTML = chunks.map((days, monthIndex) => {
+          const monthDate = days[0];
+          const weekdayOffset = (monthDate.getDay() + 6) % 7;
+          const labels = weekdays.map((day) => `<div class="weekday">${day}</div>`).join('');
+          const spacers = Array.from({ length: weekdayOffset }, () => '<div class="day-spacer" aria-hidden="true"></div>').join('');
+          const tiles = days.map((date, dayPosition) => {
+            const index = monthIndex === 0 ? dayPosition : dayPosition + 14;
+            const key = dateKey(date);
+            const unlocked = date <= todayDate;
+            const isOpened = opened.has(key);
+            const isToday = key === dateKey(todayDate);
+            const stateClass = [unlocked ? 'available' : '', isOpened ? 'is-opened' : '', isToday ? 'is-today' : ''].filter(Boolean).join(' ');
+            const label = `${date.getDate()} ${monthNames[date.getMonth()]}${isToday ? ', сегодня' : ''}${isOpened ? ', подарок открыт' : unlocked ? ', можно открыть' : ', откроется позже'}`;
+            return `<button class="day-tile ${stateClass}" type="button" data-day="${index}" aria-label="${label}" ${unlocked ? '' : 'disabled'}>${isToday ? '<span class="sr-only">Сегодня: </span>' : ''}<span class="day-number">${date.getDate()}</span></button>`;
+          }).join('');
+          const title = monthLong[monthIndex];
+          const year = monthDate.getFullYear();
+          return `<section class="month-card" aria-label="${title} ${year}"><div class="month-header"><h3>${title}</h3><span class="month-meta">${days.length} дней · ${year}</span></div><div class="weekdays" aria-hidden="true">${labels}</div><div class="days-grid">${spacers}${tiles}</div></section>`;
+        }).join('');
+        monthsRoot.querySelectorAll('.day-tile.available').forEach((button) => {
+          button.addEventListener('click', () => openSurprise(Number(button.dataset.day), button));
+        });
+      }
+
+      function updateProgress() {
+        const count = opened.size;
+        const percent = (count / allDays.length) * 100;
+        document.getElementById('progressCount').textContent = `${count} / ${allDays.length}`;
+        document.getElementById('progressFill').style.width = `${percent}%`;
+        document.getElementById('progressBar').setAttribute('aria-valuenow', String(count));
+        document.getElementById('progressSub').textContent = count === 45 ? 'Все 45 сюрпризов теперь в твоей коллекции. Пусть каждый останется тёплым воспоминанием.' : count === 0 ? 'Первый подарок откроется в свой день — он уже ждёт тебя.' : `В коллекции уже ${count} ${countWord(count)} — впереди новые сюрпризы.`;
+        renderCalendar();
+      }
+
+      function countWord(count) {
+        const lastTwo = count % 100;
+        if (lastTwo >= 11 && lastTwo <= 14) return 'подарков';
+        const last = count % 10;
+        if (last === 1) return 'подарок';
+        if (last >= 2 && last <= 4) return 'подарка';
+        return 'подарков';
+      }
+
+      function openSurprise(index, trigger) {
+        const date = allDays[index];
+        if (!date || date > todayDate) return;
+        const key = dateKey(date);
+        const isNew = !opened.has(key);
+        const surprise = surprises[index];
+        previousFocus = trigger || document.activeElement;
+        if (isNew) {
+          opened.add(key);
+          saveOpened();
+          updateProgress();
+          if (trigger?.classList?.contains('day-tile')) {
+            previousFocus = document.querySelector(`.day-tile[data-day="${index}"]`);
+          }
+          celebrate();
+        }
+        document.getElementById('modalKicker').textContent = `${isNew ? 'Подарок' : 'Уже открыто'} · ${index + 1} из ${allDays.length} · ${date.getDate()} ${monthNames[date.getMonth()]}`;
+        document.getElementById('modalTitle').textContent = surprise.title;
+        document.getElementById('modalCopy').textContent = surprise.copy;
+        const backdrop = document.getElementById('modalBackdrop');
+        backdrop.classList.add('open');
+        backdrop.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        document.getElementById('modalClose').focus();
+        haptic(isNew ? 'medium' : 'soft');
+      }
+
+      function closeModal() {
+        const backdrop = document.getElementById('modalBackdrop');
+        if (!backdrop.classList.contains('open')) return;
+        backdrop.classList.remove('open');
+        backdrop.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (previousFocus && typeof previousFocus.focus === 'function') previousFocus.focus({ preventScroll: true });
+      }
+
+      function celebrate() {
+        const colors = ['#f3d49c', '#f7a5b8', '#fff0d8', '#c6a9df'];
+        for (let i = 0; i < 24; i++) {
+          const piece = document.createElement('i');
+          piece.className = 'confetti';
+          piece.style.left = `${Math.random() * 100}%`;
+          piece.style.background = colors[i % colors.length];
+          piece.style.animationDelay = `${Math.random() * .25}s`;
+          piece.style.transform = `rotate(${Math.random() * 180}deg)`;
+          document.body.appendChild(piece);
+          window.setTimeout(() => piece.remove(), 2200);
+        }
+      }
+
+      function showToast(message) {
+        const toast = document.getElementById('toast');
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => toast.classList.remove('show'), 2600);
+      }
+
+      function setupHero() {
+        document.getElementById('seasonYears').textContent = `${seasonStartYear}–${String(seasonStartYear + 1).slice(-2)}`;
+        const todayIndex = allDays.findIndex((date) => dateKey(date) === dateKey(todayDate));
+        const note = document.getElementById('heroNote');
+        if (todayIndex >= 0) {
+          note.textContent = `Сегодня, ${todayDate.getDate()} ${monthNames[todayDate.getMonth()]}`;
+        } else {
+          const daysUntil = Math.max(1, Math.ceil((startDate - todayDate) / 86400000));
+          note.textContent = `Первый подарок — через ${daysUntil} ${dayWord(daysUntil)}`;
+        }
+      }
+
+      function scheduleMoscowMidnightRefresh() {
+        const now = new Date();
+        const parts = moscowParts(now);
+        const elapsed = (((Number(parts.hour) * 60 + Number(parts.minute)) * 60 + Number(parts.second)) * 1000) + now.getMilliseconds();
+        window.setTimeout(() => {
+          if (dateKey(moscowCalendarDate()) !== dateKey(todayDate)) window.location.reload();
+          else scheduleMoscowMidnightRefresh();
+        }, Math.max(1000, 86400000 - elapsed + 50));
+      }
+
+      function dayWord(days) {
+        if (days % 10 === 1 && days % 100 !== 11) return 'день';
+        if ([2, 3, 4].includes(days % 10) && ![12, 13, 14].includes(days % 100)) return 'дня';
+        return 'дней';
+      }
+
+      document.getElementById('modalClose').addEventListener('click', closeModal);
+      document.getElementById('modalBackdrop').addEventListener('click', (event) => {
+        if (event.target === event.currentTarget) closeModal();
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') closeModal();
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && dateKey(moscowCalendarDate()) !== dateKey(todayDate)) window.location.reload();
+      });
+
+      setupHero();
+      updateProgress();
+      scheduleMoscowMidnightRefresh();
+      try {
+        const telegram = window.Telegram?.WebApp;
+        if (telegram) {
+          telegram.ready();
+          telegram.expand();
+          telegram.setHeaderColor?.('#07170f');
+          telegram.setBackgroundColor?.('#07170f');
+        }
+      } catch { /* The calendar remains fully usable outside Telegram. */ }
+    })();
+  </script>
+</body>
+</html>
